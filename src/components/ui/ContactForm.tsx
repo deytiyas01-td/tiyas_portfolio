@@ -72,21 +72,6 @@ export function ContactForm({ initialName = '' }: ContactFormProps) {
       ...deviceInfo,
     };
 
-    // Save submission to secure backend API when available
-    let savedToBackend = false;
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (res.ok) {
-        savedToBackend = true;
-      }
-    } catch {
-      // Backend server not running locally in static preview; WhatsApp flow still completes cleanly
-    }
-
     // Prepare official WhatsApp click-to-chat URL
     const formattedText = [
       `Hello Tiyas,`,
@@ -101,14 +86,35 @@ export function ContactForm({ initialName = '' }: ContactFormProps) {
       payload.message,
     ].join('\n');
 
-    const whatsappUrl = `https://wa.me/${CONTACT_CONFIG.whatsappNumber}?text=${encodeURIComponent(formattedText)}`;
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${CONTACT_CONFIG.whatsappNumber}&text=${encodeURIComponent(formattedText)}`;
+
+    // Open WhatsApp SYNCHRONOUSLY inside the submit gesture so popup blockers do NOT block it!
+    const popup = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+
+    // Save submission to permanent Neon backend concurrently with keepalive (non-blocking)
+    let savedToBackend = false;
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      });
+      if (res.ok) {
+        savedToBackend = true;
+      }
+    } catch {
+      // Safe fallback if request fails
+    }
 
     soundEngine.playContactConfirm();
     setSubmitting(false);
     setSubmittedState({ whatsappUrl, savedToBackend });
 
-    // Open WhatsApp click-to-chat so the visitor can manually press Send
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    // If popup was still blocked by a strict browser setting, keep the confirmation card's direct button prominent
+    if (!popup) {
+      // Confirmation UI displays a bright one-click "OPEN WHATSAPP" link
+    }
   };
 
   return (
