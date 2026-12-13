@@ -1,30 +1,54 @@
 import crypto from 'node:crypto';
+import { neon } from '@neondatabase/serverless';
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const DATABASE_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET ||
   crypto.createHash('sha256').update(ADMIN_PASSWORD || 'unconfigured').digest('hex');
 
 const SESSION_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
-const TABLE = 'tiyas_lab_visitors';
+let tableEnsured = false;
 
 export function isCloudDbConfigured() {
-  return Boolean(SUPABASE_URL && SUPABASE_KEY);
+  return Boolean(DATABASE_URL);
 }
 
 export function isAdminConfigured() {
   return Boolean(ADMIN_PASSWORD);
 }
 
-function supabaseHeaders(extra = {}) {
-  return {
-    apikey: SUPABASE_KEY,
-    Authorization: `Bearer ${SUPABASE_KEY}`,
-    'Content-Type': 'application/json',
-    ...extra,
-  };
+function getSql() {
+  if (!DATABASE_URL) {
+    throw new Error('Neon Postgres is not configured (set DATABASE_URL in Vercel Environment Variables).');
+  }
+  return neon(DATABASE_URL);
+}
+
+async function ensureTable(sql) {
+  if (tableEnsured) return;
+  await sql`
+    create table if not exists tiyas_lab_visitors (
+      id text primary key,
+      entry_type text not null default 'visit',
+      full_name text not null,
+      email text not null default '—',
+      country_code text not null default '—',
+      phone text not null default '—',
+      designation text not null default 'Lab Explorer',
+      message text not null default 'Visited TIYAS LAB (no message sent)',
+      created_at timestamptz not null default now(),
+      visit_date text not null,
+      visit_time text not null,
+      device_category text not null default 'Unknown',
+      browser text not null default 'Unknown',
+      operating_system text not null default 'Unknown',
+      device_model text not null default 'Not disclosed by browser',
+      submission_source text not null default 'name-gate-visit',
+      whatsapp_delivery_note text not null default 'No message submitted.'
+    )
+  `;
+  tableEnsured = true;
 }
 
 function mapRow(row) {
@@ -37,7 +61,7 @@ function mapRow(row) {
     phone: row.phone,
     designation: row.designation,
     message: row.message,
-    createdAt: row.created_at,
+    createdAt: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
     date: row.visit_date,
     time: row.visit_time,
     deviceCategory: row.device_category,
@@ -50,68 +74,43 @@ function mapRow(row) {
 }
 
 export async function insertVisitorRecord(record) {
-  if (!isCloudDbConfigured()) {
-    throw new Error('Permanent cloud database is not configured (set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).');
-  }
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
-    method: 'POST',
-    headers: supabaseHeaders({ Prefer: 'return=representation' }),
-    body: JSON.stringify({
-      entry_type: record.entryType,
-      full_name: record.fullName,
-      email: record.email,
-      country_code: record.countryCode,
-      phone: record.phone,
-      designation: record.designation,
-      message: record.message,
-      created_at: record.createdAt,
-      visit_date: record.date,
-      visit_time: record.time,
-      device_category: record.deviceCategory,
-      browser: record.browser,
-      operating_system: record.operatingSystem,
-      device_model: record.deviceModel,
-      submission_source: record.submissionSource,
-      whatsapp_delivery_note: record.whatsappDeliveryNote,
-    }),
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(`Database insert failed (${res.status}): ${text}`);
-  }
-  const rows = await res.json();
+  const sql = getSql();
+  await ensureTable(sql);
+  const id = crypto.randomUUID();
+  const rows = await sql`
+    insert into tiyas_lab_visitors (
+      id, entry_type, full_name, email, country_code, phone, designation, message,
+      created_at, visit_date, visit_time, device_category, browser, operating_system,
+      device_model, submission_source, whatsapp_delivery_note
+    ) values (
+      ${id}, ${record.entryType}, ${record.fullName}, ${record.email}, ${record.countryCode},
+      ${record.phone}, ${record.designation}, ${record.message}, ${record.createdAt},
+      ${record.date}, ${record.time}, ${record.deviceCategory}, ${record.browser},
+      ${record.operatingSystem}, ${record.deviceModel}, ${record.submissionSource},
+      ${record.whatsappDeliveryNote}
+    )
+    returning *
+  `;
   return mapRow(rows[0]);
 }
 
 export async function listVisitorRecords() {
-  if (!isCloudDbConfigured()) {
-    throw new Error('Permanent cloud database is not configured (set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY).');
-  }
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`, {
-    method: 'GET',
-    headers: supabaseHeaders(),
-  });
-  if (!res.ok) {
-    throw new Error(`Database fetch failed (${res.status})`);
-  }
-  const rows = await res.json();
+  const sql = getSql();
+  await ensureTable(sql);
+  const rows = await sql`
+    select * from tiyas_lab_visitors
+    order by created_at desc
+  `;
   return rows.map(mapRow);
 }
 
 export async function deleteVisitorRecord(id) {
-  if (!isCloudDbConfigured()) {
-    throw new Error('Permanent cloud database is not configured.');
-  }
-  const res = await fetch(
-    `${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`,
-    {
-      method: 'DELETE',
-      headers: supabaseHeaders(),
-    }
-  );
-  if (!res.ok) {
-    throw new Error(`Database delete failed (${res.status})`);
-  }
+  const sql = getSql();
+  await ensureTable(sql);
+  await sql`
+    delete from tiyas_lab_visitors
+    where id = ${id}
+  `;
   return true;
 }
 
@@ -124,7 +123,9 @@ export function verifyAdminPassword(attempt) {
 
 export function createSessionToken() {
   const exp = Date.now() + SESSION_TTL_MS;
-  const payload = Buffer.from(JSON.stringify({ exp, n: crypto.randomBytes(12).toString('hex') })).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({ exp, n: crypto.randomBytes(12).toString('hex') })
+  ).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return { token: `${payload}.${sig}`, expiresInMs: SESSION_TTL_MS };
 }

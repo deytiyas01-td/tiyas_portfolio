@@ -51,7 +51,7 @@ Visitors enter through a cinematic opening sequence, pass an access verification
 - **3D & Graphics:** Three.js, React Three Fiber, Drei, Procedural Canvas Textures, InstancedMesh Particle Systems
 - **Animation & UI:** Framer Motion, GSAP, Lucide Icons
 - **Audio:** Native Web Audio API (separate Music & SFX channels)
-- **Backend & Persistence:** Vercel Serverless Functions, Supabase Postgres (with Row Level Security), timing-safe authentication, and HMAC-signed session tokens
+- **Backend & Persistence:** Vercel Serverless Functions, Neon Serverless Postgres, timing-safe authentication, and HMAC-signed session tokens
 
 ---
 
