@@ -1,0 +1,365 @@
+import { ScreenDefinition } from '../types/lab';
+
+/**
+ * Authoritative portfolio data extracted strictly from Tiyas Dey's attached CV.
+ * Zero invented personal info, percentages, URLs, qualifications, or achievements.
+ */
+
+export const LAB_SCREENS: ScreenDefinition[] = [
+  {
+    id: 'about',
+    number: '01',
+    title: 'ABOUT ME',
+    shortTitle: 'ABOUT ME',
+    angleDeg: 225,
+    accent: '#00f0ff',
+    secondaryAccent: '#38bdf8',
+    themeName: 'Cyan Energy Interface',
+    tagline: 'IDENTITY // PROFILE',
+    previewLines: ['TIYAS DEY · SUMMARY', 'AI/ML & SOFTWARE DEV', 'DOWNLOAD CV: PDF / JPG'],
+    destructionStyle: 'vortex',
+  },
+  {
+    id: 'education',
+    number: '02',
+    title: 'EDUCATION',
+    shortTitle: 'EDUCATION',
+    angleDeg: 265,
+    accent: '#3b82f6',
+    secondaryAccent: '#60a5fa',
+    themeName: 'Blue Holographic Timeline',
+    tagline: 'ACADEMIC // CHRONOLOGY',
+    previewLines: ['UEM KOLKATA · 9.4 YGPA', '2025–2029 B.TECH CSE', 'HOWRAH ZILLA · 90.6%'],
+    destructionStyle: 'grid',
+  },
+  {
+    id: 'arsenal',
+    number: '03',
+    title: 'SKILLS',
+    shortTitle: 'SKILLS',
+    angleDeg: 305,
+    accent: '#0ea5e9',
+    secondaryAccent: '#00f0ff',
+    themeName: 'Electric-Blue Technical Modules',
+    tagline: 'TECHNICAL // EXPERTISE',
+    previewLines: ['PYTHON · C++ · JS', 'PYTORCH · LLMs · NLP', 'DSA · SQL · POWER BI'],
+    destructionStyle: 'radial',
+  },
+  {
+    id: 'projects',
+    number: '04',
+    title: 'PROJECTS',
+    shortTitle: 'PROJECTS',
+    angleDeg: 342,
+    accent: '#a855f7',
+    secondaryAccent: '#00f0ff',
+    themeName: 'Violet & Cyan Interface',
+    tagline: 'SYSTEMS // DEPLOYMENTS',
+    previewLines: ['FAKE NEWS DETECTOR', 'GROUNDING DINO WATER', 'EXTERIOR OBJ · DIAGNOSTIC'],
+    destructionStyle: 'prism',
+  },
+  {
+    id: 'experience',
+    number: '05',
+    title: 'EXPERIENCE',
+    shortTitle: 'EXPERIENCE',
+    angleDeg: 18,
+    accent: '#f5b942',
+    secondaryAccent: '#fde047',
+    themeName: 'Golden Professional Timeline',
+    tagline: 'FIELD // INTERNSHIPS',
+    previewLines: ['IEDC LAB · UEM KOLKATA', 'IEMRF · YUVAINTERN', 'CODENOVA FRONTEND'],
+    destructionStyle: 'cascade',
+  },
+  {
+    id: 'certifications',
+    number: '06',
+    title: 'CERTIFICATIONS',
+    shortTitle: 'CERTIFICATIONS',
+    angleDeg: 55,
+    accent: '#93c5fd',
+    secondaryAccent: '#e2e8f0',
+    themeName: 'Silver & Blue Certificate Cards',
+    tagline: 'VERIFIED // CREDENTIALS',
+    previewLines: ['MICROSOFT AI ML · META', 'GOOGLE AI · DSA · GEN AI', 'AI BEGINNERS · NASA 101'],
+    destructionStyle: 'shatter',
+  },
+  {
+    id: 'achievements',
+    number: '07',
+    title: 'ACHIEVEMENTS',
+    shortTitle: 'ACHIEVEMENTS',
+    angleDeg: 95,
+    accent: '#fbbf24',
+    secondaryAccent: '#f59e0b',
+    themeName: 'Golden Trophy Interface',
+    tagline: 'HONORS // MILESTONES',
+    previewLines: ['IJSREM RESEARCH PAPER', 'AINCAT 2025 TOP 15%', 'NATIONAL COMPETITIONS'],
+    destructionStyle: 'supernova',
+  },
+  {
+    id: 'contact',
+    number: '08',
+    title: 'CONTACT',
+    shortTitle: 'CONTACT',
+    angleDeg: 135,
+    accent: '#14b8a6',
+    secondaryAccent: '#f5b942',
+    themeName: 'Teal & Golden Comm Interface',
+    tagline: 'INITIATE // COMMUNICATION',
+    previewLines: ['EMAIL · GITHUB · LINKEDIN', 'WHATSAPP DIRECT LINK', '+91 9874147814'],
+    destructionStyle: 'pulse',
+  },
+];
+
+export const PROFILE_DATA = {
+  name: 'TIYAS DEY',
+  headline: 'Aspiring Computer Science Engineer | AI/ML Enthusiast | Software Developer',
+  location: '222/1, Belilious Road, Howrah: 711101, State: West Bengal, Country: India',
+  phone: '+919874147814',
+  phoneFormatted: '+91 9874147814',
+  email: 'deytiyas01@gmail.com',
+  summary:
+    'I am a Computer Science Engineering student skilled in AI/ML, Python, Deep Learning, and Software Development. I have hands-on experience developing AI-powered projects and building innovative technology solutions through different projects.',
+};
+
+export const EDUCATION_DATA = [
+  {
+    id: 'btech',
+    level: 'Bachelor of Technology (B.Tech) – Computer Science and Engineering (IoT)',
+    institution: 'University of Engineering and Management, Kolkata',
+    duration: '2025–2029',
+    year: '2nd Year',
+    scoreLabel: 'YGPA',
+    scoreValue: '9.4 (1st Year)',
+    status: 'Pursuing',
+    highlights: [
+      'Specialization: Computer Science and Engineering (IoT)',
+      'Academic standing: 9.4 YGPA in 1st Year',
+      'Active development in AI/ML, Deep Learning, and Software Engineering',
+    ],
+  },
+  {
+    id: 'hs',
+    level: 'Higher Secondary Education (Class XII)',
+    institution: 'Howrah Zilla School',
+    duration: 'Year of Passing: 2025',
+    year: 'Completed',
+    scoreLabel: 'Percentage',
+    scoreValue: '90.6%',
+    status: 'Completed',
+    highlights: ['Board: WBBSE', 'Year of Passing: 2025', 'Percentage: 90.6%'],
+  },
+];
+
+export const SKILLS_DATA = [
+  {
+    id: 'programming',
+    category: 'Programming',
+    code: 'MOD-01',
+    items: ['Python', 'C', 'C++', 'HTML', 'CSS', 'JavaScript', 'MySQL'],
+  },
+  {
+    id: 'cs',
+    category: 'Computer Science',
+    code: 'MOD-02',
+    items: ['Data Structures and Algorithms', 'Statistics'],
+  },
+  {
+    id: 'aiml',
+    category: 'AI and Machine Learning',
+    code: 'MOD-03',
+    items: [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Scikit-learn',
+      'PyTorch',
+      'Deep Learning',
+      'Large Language Models (LLMs)',
+      'NLP',
+      'Neural Networks',
+    ],
+  },
+  {
+    id: 'tools',
+    category: 'Tools',
+    code: 'MOD-04',
+    items: [
+      'Git',
+      'Google Colab',
+      'VS Code',
+      'Jupyter Notebook',
+      'Power BI',
+      'Excel',
+      'API Integration',
+      'Claude',
+      'Gemini',
+      'GPT models',
+    ],
+  },
+  {
+    id: 'additional',
+    category: 'Additional Skills',
+    code: 'MOD-05',
+    items: [
+      'Problem Solving',
+      'Communication Skills',
+      'Teamwork and Leadership',
+      'Time Management',
+      'Public Speaking',
+    ],
+  },
+];
+
+export const PROJECTS_DATA = [
+  {
+    id: 'fake-news',
+    index: '01',
+    title: 'Multilingual and Multimodal Fake News Detector',
+    domain: 'AI / NLP / Computer Vision',
+    tags: ['XLM-RoBERTa', 'ResNet50', 'Late-Fusion', 'Explainable AI (XAI)'],
+    bullets: [
+      'Developed a multilingual and multimodal fake news detection system integrating textual and visual data for automated misinformation classification.',
+      'Implemented XLM-RoBERTa for multilingual text representation and ResNet50 for image feature extraction, combining both through a late-fusion architecture.',
+      'Built a deep learning classification pipeline with Explainable AI (XAI) capabilities to improve prediction transparency and support reliable fake news detection.',
+    ],
+    githubKey: 'projectFakeNewsGithub',
+    liveKey: null,
+  },
+  {
+    id: 'water-pollution',
+    index: '02',
+    title: 'Water Pollution Detection Using Grounding DINO',
+    domain: 'Computer Vision / Environmental AI',
+    tags: ['Grounding DINO', 'Open-Vocabulary Detection', 'Text Prompts'],
+    bullets: [
+      'Developed an AI-powered water pollution detection system using Grounding DINO for visual identification of pollution indicators in water bodies.',
+      'Implemented open-vocabulary object detection to identify and localize potential water pollution sources from images using text-based prompts.',
+      'Integrated computer vision techniques to support automated environmental monitoring and assist in identifying visible water contamination.',
+    ],
+    githubKey: 'projectWaterPollutionGithub',
+    liveKey: null,
+  },
+  {
+    id: 'exterior-object',
+    index: '03',
+    title: 'Exterior Object Detection',
+    domain: 'Deep Learning / Object Detection',
+    tags: ['Computer Vision', 'Deep Learning', 'Localization', 'Real-Time Pipeline'],
+    bullets: [
+      'Developed an AI-based exterior object detection system using computer vision techniques to identify and classify objects in outdoor environments.',
+      'Implemented deep learning-based object detection to accurately recognize and localize multiple objects from real-world images.',
+      'Designed an automated detection pipeline to support real-time visual analysis and improve object recognition efficiency.',
+    ],
+    githubKey: 'projectExteriorObjectGithub',
+    liveKey: null,
+  },
+  {
+    id: 'smart-diagnostic',
+    index: '04',
+    title: 'Smart Diagnostic Centre',
+    domain: 'Web Development / Interactive 3D UI',
+    tags: ['Responsive UI', '3D Visual Effects', 'Healthcare', 'Booking'],
+    bullets: [
+      'Developed a Smart Diagnostic Center Website with a modern, responsive, and user-friendly interface for accessing diagnostic services and healthcare information.',
+      'Implemented interactive UI components, smooth animations, and premium 3D visual effects to enhance user experience and website engagement.',
+      'Designed dedicated sections for diagnostic tests, service information, appointment booking, and patient-focused navigation to simplify access to healthcare services.',
+    ],
+    githubKey: 'projectSmartDiagnosticGithub',
+    liveKey: 'projectSmartDiagnosticLive',
+  },
+];
+
+export const EXPERIENCE_DATA = [
+  {
+    id: 'iedc',
+    organization: 'IEDC Laboratory, UEM Kolkata',
+    role: 'Intern',
+    duration: 'May 2026 – June 2026',
+    mode: 'Laboratory Internship',
+    summary:
+      'Developed a Multilingual and Multimodal Fake News Detection System to identify and classify misinformation across multiple languages using text and image-based analysis. Integrated intelligent detection capabilities to analyze textual content and visual media, classify news as real or fake, and help users identify misleading information while promoting digital awareness and information reliability.',
+    credentialKeys: ['expIedcCredentials'],
+  },
+  {
+    id: 'iemrf',
+    organization: 'IEMRF',
+    role: 'Intern – Work From Home',
+    duration: '15 May 2026 – 15 July 2026',
+    mode: 'Work From Home',
+    summary:
+      'Developed an AI-Based Water Pollution Detection System using Grounding DINO to identify and detect visible water pollution through image-based analysis. Leveraged open-set object detection capabilities to recognize pollution-related objects and contaminants in water bodies using natural language prompts. Designed an interactive interface to visualize detection results, bounding boxes, and confidence scores for supporting environmental monitoring and pollution awareness.',
+    credentialKeys: ['expIemrfCredentials'],
+  },
+  {
+    id: 'yuvaintern',
+    organization: 'Yuvaintern',
+    role: 'Intern – Work From Home',
+    duration: '1 October 2026 – 31 October 2026',
+    mode: 'Work From Home',
+    summary:
+      'Developed an AI-Powered Telecom Chatbot to automate customer support and provide instant responses to telecom-related queries. Integrated conversational AI capabilities to assist users with mobile plans, recharge information, data usage, billing queries, and troubleshooting. Designed a user-friendly chatbot interface to improve customer engagement, reduce response time, and enhance the overall telecom service experience.',
+    credentialKeys: ['expYuvainternCredentials'],
+  },
+  {
+    id: 'codenova',
+    organization: 'Codenova',
+    role: 'Frontend Developer Intern – Work From Home',
+    duration: '10 October 2026 – 6 November 2026',
+    mode: 'Work From Home',
+    summary:
+      'Completed 4 tasks as a Frontend Developer: 1) Portfolio Site, 2) Mini E-commerce application, 3) Quiz App, and 4) Product Landing Page.',
+    credentialKeys: ['expCodenovaCredentials1', 'expCodenovaCredentials2'],
+  },
+];
+
+export const CERTIFICATIONS_DATA = [
+  { id: 'c1', index: '01', title: 'Microsoft AI ML Engineering', linkKey: 'certMicrosoftAiMl' },
+  { id: 'c2', index: '02', title: 'Meta Data Analyst', linkKey: 'certMetaDataAnalyst' },
+  { id: 'c3', index: '03', title: 'Google AI Essentials', linkKey: 'certGoogleAiEssentials' },
+  { id: 'c4', index: '04', title: 'Google Prompting Essentials', linkKey: 'certGooglePrompting' },
+  { id: 'c5', index: '05', title: 'Data Structures and Algorithms', linkKey: 'certDsa' },
+  { id: 'c6', index: '06', title: 'Essential Skills in Generative AI', linkKey: 'certGenAi' },
+  { id: 'c7', index: '07', title: 'AI for Beginners', linkKey: 'certAiForBeginners' },
+  { id: 'c8', index: '08', title: 'NASA Open Science 101', linkKey: 'certNasaOpenScience' },
+];
+
+export const ACHIEVEMENTS_DATA = [
+  {
+    id: 'a1',
+    index: '01',
+    title: 'Published Research Paper in IJSREM',
+    detail: 'Research paper published in the International Journal of Scientific Research in Engineering and Management (IJSREM).',
+    badge: 'PUBLICATION',
+    linkKey: 'achievementIjsremCredentials',
+  },
+  {
+    id: 'a2',
+    index: '02',
+    title: 'Top 15% in AINCAT 2025',
+    detail: 'Selected among Top 15% performers out of 400,000 candidates in AINCAT 2025.',
+    badge: 'TOP 15% / 400K',
+    linkKey: null,
+  },
+  {
+    id: 'a3',
+    index: '03',
+    title: 'National Coding Competitions',
+    detail: 'Participated in several online national coding competitions.',
+    badge: 'COMPETITOR',
+    linkKey: null,
+  },
+];
+
+export const COUNTRY_CODES = [
+  { code: '+91', label: 'India (+91)' },
+  { code: '+1', label: 'USA / Canada (+1)' },
+  { code: '+44', label: 'UK (+44)' },
+  { code: '+61', label: 'Australia (+61)' },
+  { code: '+49', label: 'Germany (+49)' },
+  { code: '+33', label: 'France (+33)' },
+  { code: '+81', label: 'Japan (+81)' },
+  { code: '+65', label: 'Singapore (+65)' },
+  { code: '+971', label: 'UAE (+971)' },
+  { code: '+880', label: 'Bangladesh (+880)' },
+];
