@@ -7,6 +7,7 @@ import {
   DOOR_SPACING,
   EXIT_DOOR_Z,
 } from './labConstants';
+import { PottedTreeAndFlowers, SceneryPicture } from './RoomDecor';
 
 interface ExitDoorProps {
   isHighlighted: boolean;
@@ -85,10 +86,10 @@ export function ExitDoor({ isHighlighted, isExiting, registerDoorMesh }: ExitDoo
 
   return (
     <group name="final-exit-door" position={[0, 0, EXIT_DOOR_Z]}>
-      {/* Final Corridor Floor & Walls — Distinct Warm Gold & Slate Contrast */}
+      {/* Final Corridor Floor & Walls — Light Blue Floor & Light Orange Walls */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, DOOR_SPACING / 2]}>
         <planeGeometry args={[CORRIDOR_WIDTH, DOOR_SPACING]} />
-        <meshStandardMaterial color="#253449" metalness={0.28} roughness={0.55} />
+        <meshStandardMaterial color="#bae6fd" metalness={0.04} roughness={0.64} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-2.2, 0.02, DOOR_SPACING / 2]}>
         <planeGeometry args={[0.18, DOOR_SPACING]} />
@@ -100,22 +101,28 @@ export function ExitDoor({ isHighlighted, isExiting, registerDoorMesh }: ExitDoo
       </mesh>
       <mesh position={[-CORRIDOR_WIDTH / 2, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2]}>
         <boxGeometry args={[0.45, CORRIDOR_HEIGHT, DOOR_SPACING]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.28} roughness={0.55} />
+        <meshStandardMaterial color="#fcd5ad" metalness={0.04} roughness={0.78} />
       </mesh>
       <mesh position={[CORRIDOR_WIDTH / 2, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2]}>
         <boxGeometry args={[0.45, CORRIDOR_HEIGHT, DOOR_SPACING]} />
-        <meshStandardMaterial color="#1e293b" metalness={0.28} roughness={0.55} />
+        <meshStandardMaterial color="#fcd5ad" metalness={0.04} roughness={0.78} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, CORRIDOR_HEIGHT, DOOR_SPACING / 2]}>
         <planeGeometry args={[CORRIDOR_WIDTH, DOOR_SPACING]} />
-        <meshStandardMaterial color="#0f172a" metalness={0.25} roughness={0.62} />
+        <meshStandardMaterial color="#f1f5f9" metalness={0.05} roughness={0.75} />
       </mesh>
 
-      {/* End Bulkhead Wall */}
+      {/* End Bulkhead Wall — Light Orange */}
       <mesh position={[0, CORRIDOR_HEIGHT / 2, -0.35]}>
         <boxGeometry args={[CORRIDOR_WIDTH, CORRIDOR_HEIGHT, 0.5]} />
-        <meshStandardMaterial color="#243854" metalness={0.3} roughness={0.52} />
+        <meshStandardMaterial color="#f8c690" metalness={0.05} roughness={0.72} />
       </mesh>
+
+      {/* Scenery Paintings & Trees/Flowers flanking the Exit Door */}
+      <SceneryPicture position={[-4.5, 3.2, -0.04]} rotationY={0} theme="sunset" />
+      <SceneryPicture position={[4.5, 3.2, -0.04]} rotationY={0} theme="ocean" />
+      <PottedTreeAndFlowers position={[-4.6, 0, 1.6]} scale={1.1} flowerColor="#f43f5e" />
+      <PottedTreeAndFlowers position={[4.6, 0, 1.6]} scale={1.1} flowerColor="#facc15" />
 
       {/* Bright Exit Portal Glow Behind Doors */}
       <mesh position={[0, 2.0, -0.06]}>

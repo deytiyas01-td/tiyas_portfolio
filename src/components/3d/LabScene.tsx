@@ -97,13 +97,13 @@ export function LabScene({
         camera={{ fov: 62, near: 0.1, far: 120, position: [0, 1.95, 11.4] }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
       >
-        <color attach="background" args={['#020611']} />
-        <fog attach="fog" args={['#020611', 30, 74]} />
+        <color attach="background" args={['#1c2430']} />
+        <fog attach="fog" args={['#1c2430', 36, 86]} />
 
-        {/* Base Cinematic Lighting (bright enough so metallic walls & doors shine cleanly!) */}
-        <ambientLight intensity={1.15} color="#cbd5e1" />
-        <hemisphereLight args={['#38bdf8', '#1e293b', 1.25]} />
-        <directionalLight position={[0, 14, 10]} intensity={1.45} color="#e0f2fe" />
+        {/* Neutral Warm-White Architectural Lighting so every real color renders true! */}
+        <ambientLight intensity={1.15} color="#fff9f0" />
+        <hemisphereLight args={['#ffffff', '#d6cbb8', 1.2]} />
+        <directionalLight position={[4, 14, 10]} intensity={1.35} color="#fffaf0" />
 
         {/* Entry Hub Circular Room + Exact Same Rotating Central Energy Pillar with Entry Door Below It */}
         <CircularLabRoom />

@@ -78,32 +78,10 @@ export function LabHUD({
 }: LabHUDProps) {
   const [controlsOpen, setControlsOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
-  const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
-  const joyOriginRef = useRef<{ x: number; y: number } | null>(null);
   const lookTouchRef = useRef<{ x: number; y: number } | null>(null);
 
   const activeTarget = LAB_SCREENS.find((s) => s.id === targetedScreen) ?? null;
   const discoveryCount = exploredScreens.size;
-
-  // Touch handlers for mobile virtual joystick
-  const onJoyStart = (e: React.TouchEvent) => {
-    const t = e.touches[0];
-    joyOriginRef.current = { x: t.clientX, y: t.clientY };
-  };
-  const onJoyMove = (e: React.TouchEvent) => {
-    if (!joyOriginRef.current) return;
-    const t = e.touches[0];
-    const maxR = 32;
-    const dx = Math.max(-maxR, Math.min(maxR, t.clientX - joyOriginRef.current.x));
-    const dy = Math.max(-maxR, Math.min(maxR, t.clientY - joyOriginRef.current.y));
-    setJoyKnob({ x: dx, y: dy });
-    mobileMoveRef.current = { x: dx / maxR, y: dy / maxR };
-  };
-  const onJoyEnd = () => {
-    joyOriginRef.current = null;
-    setJoyKnob({ x: 0, y: 0 });
-    mobileMoveRef.current = { x: 0, y: 0 };
-  };
 
   return (
     <div className="fixed inset-0 z-20 pointer-events-none select-none">
@@ -445,21 +423,7 @@ export function LabHUD({
         )}
       </div>
 
-      {/* Mobile Touch Controls: Virtual Joystick + Touch Look Pad + Fire Button */}
-      <div className="md:hidden fixed bottom-5 left-5 pointer-events-auto">
-        <div
-          onTouchStart={onJoyStart}
-          onTouchMove={onJoyMove}
-          onTouchEnd={onJoyEnd}
-          className="w-24 h-24 rounded-full border border-cyan-400/50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center touch-none"
-        >
-          <div
-            className="w-10 h-10 rounded-full bg-cyan-400/40 border border-cyan-200"
-            style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-          />
-        </div>
-      </div>
-
+      {/* Mobile Touch Controls: Touch Look Pad + Fire Button (no bottom-left circle!) */}
       <div className="md:hidden fixed bottom-5 right-5 pointer-events-auto flex flex-col items-end gap-3">
         <div
           onTouchStart={(e) => {

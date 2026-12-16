@@ -102,16 +102,16 @@ export function FirstPersonGun({
   return (
     <group ref={rootRef} name="first-person-energy-gun">
       <group ref={gunBodyRef} position={[0.34, -0.29, -0.56]} rotation={[0.04, -0.08, 0]}>
-        {/* Lower Grip / Hand Hold */}
+        {/* Lower Grip / Hand Hold — Dark Brown */}
         <mesh position={[0, -0.14, 0.16]} rotation={[0.35, 0, 0]}>
           <boxGeometry args={[0.068, 0.18, 0.085]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.65} roughness={0.55} />
+          <meshStandardMaterial color="#5c3317" metalness={0.2} roughness={0.62} />
         </mesh>
 
-        {/* Tactical Stock extending toward right shoulder */}
+        {/* Tactical Stock extending toward right shoulder — Rich Brown */}
         <mesh position={[0, -0.02, 0.34]} rotation={[-0.08, 0, 0]}>
           <boxGeometry args={[0.06, 0.085, 0.28]} />
-          <meshStandardMaterial color="#111827" metalness={0.85} roughness={0.35} />
+          <meshStandardMaterial color="#6b3e1e" metalness={0.22} roughness={0.55} />
         </mesh>
 
         {/* Gloved Left Support Hand & Black Futuristic Jacket Sleeve (matches sample image) */}
@@ -139,26 +139,26 @@ export function FirstPersonGun({
           <meshStandardMaterial color="#0b1019" metalness={0.5} roughness={0.65} />
         </mesh>
 
-        {/* Main Receiver Body — Brushed Gunmetal */}
+        {/* Main Receiver Body — Rich Walnut Brown */}
         <mesh position={[0, -0.01, 0.02]}>
           <boxGeometry args={[0.095, 0.105, 0.42]} />
-          <meshStandardMaterial color="#334155" metalness={0.45} roughness={0.38} />
+          <meshStandardMaterial color="#7c4724" metalness={0.22} roughness={0.48} />
         </mesh>
 
-        {/* Sleek Top Shroud — Brushed Titanium Silver */}
+        {/* Sleek Top Shroud — Warm Caramel Brown */}
         <mesh position={[0, 0.052, -0.03]}>
           <boxGeometry args={[0.072, 0.032, 0.46]} />
-          <meshStandardMaterial color="#64748b" metalness={0.5} roughness={0.3} />
+          <meshStandardMaterial color="#9c5e33" metalness={0.24} roughness={0.44} />
         </mesh>
 
         {/* Golden Trim Accent Strips */}
         <mesh position={[-0.05, 0.01, -0.02]}>
           <boxGeometry args={[0.01, 0.02, 0.36]} />
-          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.75} metalness={0.5} roughness={0.25} />
+          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.65} metalness={0.45} roughness={0.28} />
         </mesh>
         <mesh position={[0.05, 0.01, -0.02]}>
           <boxGeometry args={[0.01, 0.02, 0.36]} />
-          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.75} metalness={0.5} roughness={0.25} />
+          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.65} metalness={0.45} roughness={0.28} />
         </mesh>
 
         {/* Glowing Plasma Core Chamber */}
@@ -172,14 +172,14 @@ export function FirstPersonGun({
           />
         </mesh>
 
-        {/* Dual Futuristic Railgun Barrel Prongs */}
+        {/* Dual Futuristic Railgun Barrel Prongs — Brown */}
         <mesh position={[-0.038, 0.008, -0.32]}>
           <boxGeometry args={[0.022, 0.048, 0.32]} />
-          <meshStandardMaterial color="#475569" metalness={0.48} roughness={0.32} />
+          <meshStandardMaterial color="#6b3e1e" metalness={0.25} roughness={0.45} />
         </mesh>
         <mesh position={[0.038, 0.008, -0.32]}>
           <boxGeometry args={[0.022, 0.048, 0.32]} />
-          <meshStandardMaterial color="#475569" metalness={0.48} roughness={0.32} />
+          <meshStandardMaterial color="#6b3e1e" metalness={0.25} roughness={0.45} />
         </mesh>
 
         {/* Inner Glowing Energy Rails */}

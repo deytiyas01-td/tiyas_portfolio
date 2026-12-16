@@ -10,6 +10,7 @@ import {
   CORRIDOR_WIDTH,
   DOOR_SPACING,
 } from './labConstants';
+import { PottedTreeAndFlowers, SceneryPicture } from './RoomDecor';
 
 interface CorridorDoorStationProps {
   screen: ScreenDefinition;
@@ -239,14 +240,14 @@ export function CorridorDoorStation({
 
   return (
     <group name={`corridor-door-${screen.number}-${screen.id}`} position={[0, 0, z]}>
-      {/* Corridor Segment Floor — Brushed Slate-Steel with Contrasting Center Walkway */}
+      {/* Corridor Segment Floor — Real Light Blue */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, DOOR_SPACING / 2]} receiveShadow>
         <planeGeometry args={[CORRIDOR_WIDTH, DOOR_SPACING]} />
-        <meshStandardMaterial color="#253449" metalness={0.28} roughness={0.58} />
+        <meshStandardMaterial color="#bae6fd" metalness={0.04} roughness={0.64} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.008, DOOR_SPACING / 2]}>
         <planeGeometry args={[4.2, DOOR_SPACING]} />
-        <meshStandardMaterial color="#1a2638" metalness={0.25} roughness={0.62} />
+        <meshStandardMaterial color="#7dd3fc" metalness={0.06} roughness={0.6} />
       </mesh>
       {/* Distinct Color-Coded Floor Guide Rails */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-2.2, 0.02, DOOR_SPACING / 2]}>
@@ -259,89 +260,100 @@ export function CorridorDoorStation({
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.018, DOOR_SPACING / 2]}>
         <planeGeometry args={[0.08, DOOR_SPACING]} />
-        <meshBasicMaterial color={screen.secondaryAccent} transparent opacity={0.65} />
+        <meshBasicMaterial color="#ffffff" transparent opacity={0.75} />
       </mesh>
 
-      {/* Left & Right Corridor Walls — Cool Titanium with Raised Steel Ribs */}
+      {/* Left & Right Corridor Walls — Light Orange */}
       <mesh position={[-CORRIDOR_WIDTH / 2, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2]}>
         <boxGeometry args={[0.45, CORRIDOR_HEIGHT, DOOR_SPACING]} />
-        <meshStandardMaterial color="#1c2c42" metalness={0.25} roughness={0.6} />
+        <meshStandardMaterial color="#fcd5ad" metalness={0.04} roughness={0.78} />
       </mesh>
       <mesh position={[CORRIDOR_WIDTH / 2, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2]}>
         <boxGeometry args={[0.45, CORRIDOR_HEIGHT, DOOR_SPACING]} />
-        <meshStandardMaterial color="#1c2c42" metalness={0.25} roughness={0.6} />
+        <meshStandardMaterial color="#fcd5ad" metalness={0.04} roughness={0.78} />
       </mesh>
-      {/* Contrasting Aluminum Wall Pillars along the sides */}
+      {/* Walnut Wood Baseboards */}
+      <mesh position={[-CORRIDOR_WIDTH / 2 + 0.25, 0.45, DOOR_SPACING / 2]}>
+        <boxGeometry args={[0.08, 0.9, DOOR_SPACING]} />
+        <meshStandardMaterial color="#6b4423" metalness={0.08} roughness={0.65} />
+      </mesh>
+      <mesh position={[CORRIDOR_WIDTH / 2 - 0.25, 0.45, DOOR_SPACING / 2]}>
+        <boxGeometry args={[0.08, 0.9, DOOR_SPACING]} />
+        <meshStandardMaterial color="#6b4423" metalness={0.08} roughness={0.65} />
+      </mesh>
+      {/* Contrasting Brushed-Bronze Wall Columns */}
       {[-3, 3].map((zOff) => (
         <group key={zOff}>
           <mesh position={[-CORRIDOR_WIDTH / 2 + 0.3, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2 + zOff]}>
             <boxGeometry args={[0.22, CORRIDOR_HEIGHT, 0.45]} />
-            <meshStandardMaterial color="#475569" metalness={0.35} roughness={0.48} />
+            <meshStandardMaterial color="#9a6b3b" metalness={0.35} roughness={0.45} />
           </mesh>
           <mesh position={[CORRIDOR_WIDTH / 2 - 0.3, CORRIDOR_HEIGHT / 2, DOOR_SPACING / 2 + zOff]}>
             <boxGeometry args={[0.22, CORRIDOR_HEIGHT, 0.45]} />
-            <meshStandardMaterial color="#475569" metalness={0.35} roughness={0.48} />
+            <meshStandardMaterial color="#9a6b3b" metalness={0.35} roughness={0.45} />
           </mesh>
         </group>
       ))}
 
-      {/* Side glowing color strips identifying this chamber */}
-      <mesh position={[-CORRIDOR_WIDTH / 2 + 0.25, 2.2, DOOR_SPACING / 2]}>
-        <boxGeometry args={[0.08, 0.16, DOOR_SPACING - 1.2]} />
-        <meshBasicMaterial color={screen.accent} />
-      </mesh>
-      <mesh position={[CORRIDOR_WIDTH / 2 - 0.25, 2.2, DOOR_SPACING / 2]}>
-        <boxGeometry args={[0.08, 0.16, DOOR_SPACING - 1.2]} />
-        <meshBasicMaterial color={screen.accent} />
-      </mesh>
+      {/* Framed Scenery Pictures on the Light-Orange Side Walls & Front Bulkhead */}
+      <SceneryPicture position={[-CORRIDOR_WIDTH / 2 + 0.28, 3.2, DOOR_SPACING / 2]} rotationY={Math.PI / 2} theme="mountains" />
+      <SceneryPicture position={[CORRIDOR_WIDTH / 2 - 0.28, 3.2, DOOR_SPACING / 2]} rotationY={-Math.PI / 2} theme="meadow" />
+      <SceneryPicture position={[-4.5, 3.2, 0.32]} rotationY={0} theme="ocean" />
+      <SceneryPicture position={[4.5, 3.2, 0.32]} rotationY={0} theme="sunset" />
 
-      {/* Ceiling Panel & Illuminated White/Accent Light Arch */}
+      {/* Small Potted Trees & Colorful Flowers in Left & Right Corners of Every Room */}
+      <PottedTreeAndFlowers position={[-4.6, 0, 1.4]} scale={1.0} flowerColor="#f43f5e" />
+      <PottedTreeAndFlowers position={[4.6, 0, 1.4]} scale={1.0} flowerColor="#ec4899" />
+      <PottedTreeAndFlowers position={[-5.4, 0, 6.2]} scale={0.95} flowerColor="#f97316" />
+      <PottedTreeAndFlowers position={[5.4, 0, 6.2]} scale={0.95} flowerColor="#a855f7" />
+
+      {/* Ceiling Panel — Soft Warm White */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, CORRIDOR_HEIGHT, DOOR_SPACING / 2]}>
         <planeGeometry args={[CORRIDOR_WIDTH, DOOR_SPACING]} />
-        <meshStandardMaterial color="#0f1b2e" metalness={0.25} roughness={0.65} />
+        <meshStandardMaterial color="#f1f5f9" metalness={0.05} roughness={0.75} />
       </mesh>
       <mesh position={[0, CORRIDOR_HEIGHT - 0.22, DOOR_SPACING / 2]}>
         <boxGeometry args={[CORRIDOR_WIDTH - 0.8, 0.14, 0.3]} />
-        <meshBasicMaterial color={screen.accent} transparent opacity={0.9} />
+        <meshBasicMaterial color="#fef3c7" />
       </mesh>
 
-      {/* Front Bulkhead Wall — Distinct Steel-Blue Metallic Paneling */}
+      {/* Front Bulkhead Wall — Light Orange */}
       <mesh position={[-4.45, CORRIDOR_HEIGHT / 2, 0]}>
         <boxGeometry args={[4.7, CORRIDOR_HEIGHT, 0.55]} />
-        <meshStandardMaterial color="#243854" metalness={0.28} roughness={0.54} />
+        <meshStandardMaterial color="#f8c690" metalness={0.05} roughness={0.72} />
       </mesh>
       <mesh position={[4.45, CORRIDOR_HEIGHT / 2, 0]}>
         <boxGeometry args={[4.7, CORRIDOR_HEIGHT, 0.55]} />
-        <meshStandardMaterial color="#243854" metalness={0.28} roughness={0.54} />
+        <meshStandardMaterial color="#f8c690" metalness={0.05} roughness={0.72} />
       </mesh>
       {/* Upper Bulkhead Wall supporting the BIG screen right above the door */}
       <mesh position={[0, 5.75, 0]}>
         <boxGeometry args={[4.6, 5.3, 0.55]} />
-        <meshStandardMaterial color="#243854" metalness={0.28} roughness={0.54} />
+        <meshStandardMaterial color="#f8c690" metalness={0.05} roughness={0.72} />
       </mesh>
 
       {/* Distinct Color-Coded Anodized Door Frame */}
       <mesh position={[-2.18, 1.55, 0.26]}>
         <boxGeometry args={[0.26, 3.1, 0.24]} />
-        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.85} metalness={0.35} roughness={0.3} />
+        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.6} metalness={0.3} roughness={0.35} />
       </mesh>
       <mesh position={[2.18, 1.55, 0.26]}>
         <boxGeometry args={[0.26, 3.1, 0.24]} />
-        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.85} metalness={0.35} roughness={0.3} />
+        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.6} metalness={0.3} roughness={0.35} />
       </mesh>
       <mesh position={[0, 3.12, 0.26]}>
         <boxGeometry args={[4.62, 0.24, 0.26]} />
-        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.95} metalness={0.35} roughness={0.3} />
+        <meshStandardMaterial color={screen.accent} emissive={screen.accent} emissiveIntensity={0.7} metalness={0.3} roughness={0.35} />
       </mesh>
 
-      {/* Sliding Gunmetal Blast Doors with Contrasting Armor Plates & Lock Seam */}
+      {/* Sliding Real Walnut-Wood & Brass Lab Doors */}
       <mesh ref={leftDoorRef} position={[-1.06, 1.52, 0.04]}>
         <boxGeometry args={[2.08, 3.04, 0.2]} />
-        <meshStandardMaterial color="#334155" emissive={screen.accent} emissiveIntensity={0.08} metalness={0.35} roughness={0.45} />
+        <meshStandardMaterial color="#6b4423" metalness={0.14} roughness={0.55} />
       </mesh>
       <mesh ref={rightDoorRef} position={[1.06, 1.52, 0.04]}>
         <boxGeometry args={[2.08, 3.04, 0.2]} />
-        <meshStandardMaterial color="#334155" emissive={screen.accent} emissiveIntensity={0.08} metalness={0.35} roughness={0.45} />
+        <meshStandardMaterial color="#6b4423" metalness={0.14} roughness={0.55} />
       </mesh>
 
       {/* BIG Wall-Mounted Holographic Screen DIRECTLY ABOVE THE DOOR */}

@@ -230,10 +230,12 @@ export function AdminPortal({ onBackToLab }: AdminPortalProps) {
               </label>
               <input
                 type="password"
+                name="tiyas-admin-secret"
+                autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                placeholder="Enter server-configured password"
+                placeholder="Type administrator password..."
                 className="w-full px-3.5 py-2.5 bg-slate-900/90 border border-amber-400/40 focus:border-amber-300 focus:outline-none text-sm text-white"
               />
             </div>

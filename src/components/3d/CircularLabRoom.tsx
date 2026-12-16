@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { LAB_SCREENS } from '../../data/portfolioData';
 import { LAB_HEIGHT, LAB_RADIUS, PILLAR_BASE_RADIUS } from './labConstants';
+import { PottedTreeAndFlowers, SceneryPicture } from './RoomDecor';
 
 /**
  * Enclosed circular science-fiction laboratory room:
@@ -36,10 +37,10 @@ export function CircularLabRoom() {
 
   return (
     <group name="circular-lab-room">
-      {/* Main Circular Metallic Floor — Brushed Slate-Steel */}
+      {/* Main Circular Floor — Real Light Blue */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[LAB_RADIUS + 0.5, 64]} />
-        <meshStandardMaterial color="#1e2d42" metalness={0.32} roughness={0.55} />
+        <meshStandardMaterial color="#bae6fd" metalness={0.05} roughness={0.65} />
       </mesh>
 
       {/* Concentric Illuminated Floor Rings */}
@@ -91,57 +92,65 @@ export function CircularLabRoom() {
         );
       })}
 
-      {/* Continuous Enclosed Circular Wall (leaves wide open corridor gateway at -Z, theta = PI!) */}
+      {/* Continuous Enclosed Circular Wall — Light Orange */}
       <mesh position={[0, LAB_HEIGHT / 2, 0]} rotation={[0, 0, 0]}>
         <cylinderGeometry args={[LAB_RADIUS, LAB_RADIUS, LAB_HEIGHT, 64, 1, true, Math.PI + 0.55, Math.PI * 2 - 1.1]} />
         <meshStandardMaterial
-          color="#1a2a40"
-          metalness={0.28}
-          roughness={0.58}
+          color="#fcd5ad"
+          metalness={0.04}
+          roughness={0.78}
           side={THREE.BackSide}
         />
       </mesh>
 
-      {/* Lower Wall Baseboard Trim (open at -Z corridor gateway) */}
+      {/* Lower Wall Walnut Wood Wainscoting Trim */}
       <mesh position={[0, 0.45, 0]} rotation={[0, 0, 0]}>
         <cylinderGeometry args={[LAB_RADIUS - 0.14, LAB_RADIUS - 0.08, 0.9, 64, 1, true, Math.PI + 0.55, Math.PI * 2 - 1.1]} />
         <meshStandardMaterial
-          color="#0f1d32"
-          metalness={0.85}
-          roughness={0.28}
+          color="#6b4423"
+          metalness={0.1}
+          roughness={0.65}
           side={THREE.BackSide}
         />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.92, 0]}>
         <ringGeometry args={[LAB_RADIUS - 0.25, LAB_RADIUS - 0.1, 64]} />
-        <meshBasicMaterial color="#00f0ff" transparent opacity={0.5} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#d97706" transparent opacity={0.85} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Upper Wall Cornice & Gold Accent Line (open at -Z corridor gateway) */}
+      {/* Upper Wall Cornice & Warm Gold Accent Line */}
       <mesh position={[0, LAB_HEIGHT - 0.65, 0]} rotation={[0, 0, 0]}>
         <cylinderGeometry args={[LAB_RADIUS - 0.12, LAB_RADIUS - 0.22, 1.3, 64, 1, true, Math.PI + 0.55, Math.PI * 2 - 1.1]} />
         <meshStandardMaterial
-          color="#0f1d32"
-          metalness={0.85}
-          roughness={0.28}
+          color="#f59e0b"
+          metalness={0.18}
+          roughness={0.55}
           side={THREE.BackSide}
         />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, LAB_HEIGHT - 1.35, 0]}>
         <ringGeometry args={[LAB_RADIUS - 0.26, LAB_RADIUS - 0.14, 64]} />
-        <meshBasicMaterial color="#f5b942" transparent opacity={0.55} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#f59e0b" transparent opacity={0.75} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Horizontal Technical Band Behind Walls (open at -Z corridor gateway) */}
+      {/* Horizontal Architectural Band Behind Walls — Light Orange */}
       <mesh position={[0, 3.05, 0]} rotation={[0, 0, 0]}>
         <cylinderGeometry args={[LAB_RADIUS - 0.06, LAB_RADIUS - 0.06, 3.8, 64, 1, true, Math.PI + 0.55, Math.PI * 2 - 1.1]} />
         <meshStandardMaterial
-          color="#060e1a"
-          metalness={0.78}
-          roughness={0.35}
+          color="#fbd0a4"
+          metalness={0.04}
+          roughness={0.75}
           side={THREE.BackSide}
         />
       </mesh>
+
+      {/* Small Trees, Flowers & Scenery Pictures in the Entry Hub */}
+      <PottedTreeAndFlowers position={[-5.2, 0, 4.2]} scale={1.15} flowerColor="#f43f5e" />
+      <PottedTreeAndFlowers position={[5.2, 0, 4.2]} scale={1.15} flowerColor="#ec4899" />
+      <PottedTreeAndFlowers position={[-6.4, 0, -2.5]} scale={1.05} flowerColor="#f97316" />
+      <PottedTreeAndFlowers position={[6.4, 0, -2.5]} scale={1.05} flowerColor="#a855f7" />
+      <SceneryPicture position={[-13.5, 3.4, 4.5]} rotationY={Math.PI * 0.38} theme="mountains" />
+      <SceneryPicture position={[13.5, 3.4, 4.5]} rotationY={-Math.PI * 0.38} theme="meadow" />
 
       {/* Mechanical Columns, Pipes & Glowing Lines BETWEEN the 8 Screens */}
       {pillarAngles.map((rad, i) => {
