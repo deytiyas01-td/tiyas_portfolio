@@ -371,14 +371,14 @@ export function CentralPillar({
           <boxGeometry args={[3.8, 0.26, 0.3]} />
           <meshStandardMaterial color="#1e293b" emissive="#f5b942" emissiveIntensity={0.85} metalness={0.92} roughness={0.2} />
         </mesh>
-        {/* Sliding Left & Right Entry Panels */}
+        {/* Sliding Left & Right Entry Panels — Brushed Gunmetal */}
         <mesh ref={entryLeftDoorRef} position={[-0.82, 1.5, 0.02]}>
           <boxGeometry args={[1.6, 2.96, 0.18]} />
-          <meshStandardMaterial color="#0b1526" metalness={0.9} roughness={0.26} />
+          <meshStandardMaterial color="#334155" metalness={0.35} roughness={0.42} />
         </mesh>
         <mesh ref={entryRightDoorRef} position={[0.82, 1.5, 0.02]}>
           <boxGeometry args={[1.6, 2.96, 0.18]} />
-          <meshStandardMaterial color="#0b1526" metalness={0.9} roughness={0.26} />
+          <meshStandardMaterial color="#334155" metalness={0.35} roughness={0.42} />
         </mesh>
         {/* Glowing Floor Threshold leading straight into the door */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 1.6]}>

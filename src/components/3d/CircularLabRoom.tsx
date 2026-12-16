@@ -36,10 +36,10 @@ export function CircularLabRoom() {
 
   return (
     <group name="circular-lab-room">
-      {/* Main Circular Metallic Floor */}
+      {/* Main Circular Metallic Floor — Brushed Slate-Steel */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[LAB_RADIUS + 0.5, 64]} />
-        <meshStandardMaterial color="#07101d" metalness={0.82} roughness={0.32} />
+        <meshStandardMaterial color="#1e2d42" metalness={0.32} roughness={0.55} />
       </mesh>
 
       {/* Concentric Illuminated Floor Rings */}
@@ -95,9 +95,9 @@ export function CircularLabRoom() {
       <mesh position={[0, LAB_HEIGHT / 2, 0]} rotation={[0, 0, 0]}>
         <cylinderGeometry args={[LAB_RADIUS, LAB_RADIUS, LAB_HEIGHT, 64, 1, true, Math.PI + 0.55, Math.PI * 2 - 1.1]} />
         <meshStandardMaterial
-          color="#0a1322"
-          metalness={0.72}
-          roughness={0.42}
+          color="#1a2a40"
+          metalness={0.28}
+          roughness={0.58}
           side={THREE.BackSide}
         />
       </mesh>

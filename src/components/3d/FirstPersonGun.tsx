@@ -139,26 +139,26 @@ export function FirstPersonGun({
           <meshStandardMaterial color="#0b1019" metalness={0.5} roughness={0.65} />
         </mesh>
 
-        {/* Main Receiver Body */}
+        {/* Main Receiver Body — Brushed Gunmetal */}
         <mesh position={[0, -0.01, 0.02]}>
           <boxGeometry args={[0.095, 0.105, 0.42]} />
-          <meshStandardMaterial color="#162032" metalness={0.9} roughness={0.28} />
+          <meshStandardMaterial color="#334155" metalness={0.45} roughness={0.38} />
         </mesh>
 
-        {/* Sleek Top Shroud */}
+        {/* Sleek Top Shroud — Brushed Titanium Silver */}
         <mesh position={[0, 0.052, -0.03]}>
           <boxGeometry args={[0.072, 0.032, 0.46]} />
-          <meshStandardMaterial color="#273449" metalness={0.92} roughness={0.22} />
+          <meshStandardMaterial color="#64748b" metalness={0.5} roughness={0.3} />
         </mesh>
 
         {/* Golden Trim Accent Strips */}
         <mesh position={[-0.05, 0.01, -0.02]}>
-          <boxGeometry args={[0.008, 0.018, 0.36]} />
-          <meshStandardMaterial color="#f5b942" emissive="#f5b942" emissiveIntensity={0.45} metalness={0.95} roughness={0.18} />
+          <boxGeometry args={[0.01, 0.02, 0.36]} />
+          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.75} metalness={0.5} roughness={0.25} />
         </mesh>
         <mesh position={[0.05, 0.01, -0.02]}>
-          <boxGeometry args={[0.008, 0.018, 0.36]} />
-          <meshStandardMaterial color="#f5b942" emissive="#f5b942" emissiveIntensity={0.45} metalness={0.95} roughness={0.18} />
+          <boxGeometry args={[0.01, 0.02, 0.36]} />
+          <meshStandardMaterial color="#fbbf24" emissive="#f59e0b" emissiveIntensity={0.75} metalness={0.5} roughness={0.25} />
         </mesh>
 
         {/* Glowing Plasma Core Chamber */}
@@ -175,11 +175,11 @@ export function FirstPersonGun({
         {/* Dual Futuristic Railgun Barrel Prongs */}
         <mesh position={[-0.038, 0.008, -0.32]}>
           <boxGeometry args={[0.022, 0.048, 0.32]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.92} roughness={0.24} />
+          <meshStandardMaterial color="#475569" metalness={0.48} roughness={0.32} />
         </mesh>
         <mesh position={[0.038, 0.008, -0.32]}>
           <boxGeometry args={[0.022, 0.048, 0.32]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.92} roughness={0.24} />
+          <meshStandardMaterial color="#475569" metalness={0.48} roughness={0.32} />
         </mesh>
 
         {/* Inner Glowing Energy Rails */}
